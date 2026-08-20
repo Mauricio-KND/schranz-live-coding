@@ -1,0 +1,20 @@
+d1 $ every 4 (fast 2) $ sound "bd sn"     -- every 4th cycle, double speed
+d1 $ sometimesBy 0.3 (# crush 4) $ sound "hh*8"
+d1 $ jux rev $ sound "bd sn hh sn"        -- rev on one stereo side only
+d1 $ chunk 4 (# speed 1.5) $ sound "bd*8"
+
+d1 $ sound "bd(5,8)"                 -- 5 hits over 8 = classic off-kilter kick
+d1 $ sound "bd(5,8) sn(3,8,2)"       -- layer two Euclidean patterns
+
+d1 $ sound "bd:3 sn:1"      -- :N picks sample index N from a folder
+d1 $ n "0 3 5 7" # sound "superpiano"  -- n = note/sample index as pattern param
+d1 $ sound "bd*4" # gain 1.1 # speed 0.9
+
+d1 $ sound "bd sn" # gain 1.2 # lpf 800
+-- think of it as chaining .with() calls in a fluent API
+
+d1 $ sound "bd sn"
+-- equivalent to: d1 (sound "bd sn")
+-- avoids parenthesis pile-up as expressions get longer
+
+hush
